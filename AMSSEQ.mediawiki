@@ -18,7 +18,9 @@ Output:
  4
 
 == Solution: ==
-
+Gọi F[i] là số điểm lớn nhất đạt được khi đến ô vị trí i. Khi đó <br />
+F[i]=max(F[i],F[i-j]+a[i]) với (i: 2 -> n ; j: 1 -> k) <br />
+Kết quả bài toán là Max(F[i]) với (i: 1 -> n).  <br /><br >
 == Code: ==
  #include <bits/stdc++.h>
  using namespace std;
