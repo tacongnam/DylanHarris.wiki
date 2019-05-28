@@ -5,13 +5,12 @@ Xét đơn đồ thị vô hướng G = (V, E) có n(1<=n<=10000) đỉnh và m(
 Vấn đề đặt ra là cần phải đếm tất cả các khớp và cầu của đồ thị G.<br /><br />
 ==== Input: ====
 Dòng đầu: chứa hai số tự nhiên n,m. <br />
-M dòng sau mỗi dòng chứa một cặp số (u,v) (u<>v, 1<=u<=n, 1<=v<n) mô tả một cạnh của G.<br /><br />
+M dòng sau mỗi dòng chứa một cặp số (u,v) mô tả một cạnh của G.<br /><br />
 ==== Output: ====
 Gồm một dòng duy nhất ghi hai số, số thứ nhất là số khớp, số thứ hai là số cầu của G<br /><br />
 ==== Giới hạn: ====
-1 <= n <= 10000<br />
-|ai| <= 1000 <br />
-1 <= m <= 100000 <br /><br />
+u != v, 1 <= u <= n, 1 <= v < n 
+<br />
 ==== Example: ====
 Input:
  10 12
@@ -29,10 +28,9 @@ Input:
  9 7
 Output:
  4 3
+== Solution ==
 
-== Solution: ==
-
-== Code: ==
+== Code ==
  #include <bits/stdc++.h>
  #define N 100005
  using namespace std;
@@ -78,7 +76,6 @@ Output:
          a[i].push_back(0);
      for (int i=1; i<=n; i++)
          if (!Num[i]) visit(i, i);
-     
      int Count = 0;
      for (int i=1; i<=n; i++)
          if (CriticalNode[i]) Count++;
