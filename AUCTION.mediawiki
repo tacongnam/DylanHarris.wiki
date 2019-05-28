@@ -1,0 +1,54 @@
+*Problem: SPOJ - AUCTION
+*Tag: Greedy
+== Content ==
+Chế độ ăn kiêng của đàn bò khiến cho nông trang của nông dân John dôi ra 1 số lượng cỏ khô, vì vậy anh ta muốn bán đấu giá số cỏ khô này để trang trải phần nào chi phí chăn nuôi. Anh ta có N (1 <= N <= 1,000) bó cỏ khô giống nhau; khách hàng sẽ đấu giá để mua đống cỏ này là M (1 <= M <= 1,000) nông dân khác sống gần đó. <br />
+Mỗi một nông dân i sẽ cho nông dân John biết anh ta sẵn sàng trả P_i (1 <= P_i <= 1,000,000) đồng cho 1 bó cỏ khô. Mỗi một nông dân chỉ muốn mua 1 bó cỏ khô mà thôi.<br />
+Để đảm bảo các nông dân không ghen tị với nhau, nông dân John sẽ đưa ra 1 mức giá cố định cho tất cả người đến mua và bán các bó cỏ khô cho những ai trả giá >= mức giá đó, những người còn lại sẽ bị từ chối giao dịch.<br />
+Hãy giúp nông dân John tính xem đặt mức giá nhỏ nhất là bao nhiêu để thu được nhiều tiền nhất có thể.<br /><br />
+==== Input: ====
+Dòng 1: Hai số nguyên cách nhau bởi dấu cách: N và M<br />
+Dòng 2..M+1: Dòng i+1 chứa 1 số nguyên duy nhất: P_i<br />
+==== Output: ====
+Dòng 1: 2 số nguyên cách nhau bởi dấu cách: giá bán của John và số tiền mà John thu được<br /><br />
+==== Giới hạn: ====
+1 <= n <= 10000<br />
+|ai| <= 1000 <br />
+1 <= m <= 100000 <br /><br />
+==== Example: ====
+Input:
+ 5 4
+ 2
+ 8
+ 10
+ 7
+Output:
+ 7 21
+
+== Solution: ==
+
+== Code: ==
+ #include <bits/stdc++.h>
+ #define mod 1000000007
+ using namespace std;
+ long long n,a[1005],m;
+ pair<long long,long long>res;
+ int main()
+ {
+     res.first=1; res.second=0;
+     a[-1]=0;
+     cin>>n>>m;
+     for(int i=0;i<m;i++)
+     {
+         cin>>a[i];
+     }
+     sort(a,a+m);
+     for(int i=0;i<m;i++)
+     {
+             if(a[i]*min(m-i,n)>res.second)
+             {
+                 res.first=a[i];
+                 res.second=a[i]*min(m-i,n);
+             }
+     }
+     cout<<res.first<<" "<<res.second;
+ }
