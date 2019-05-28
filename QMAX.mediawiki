@@ -1,21 +1,21 @@
 *Problem: VNSPOJ - QMAX
 *Tag: Graph - Segment Tree
-:;Content
+== Content ==
 Cho một dãy gồm n phần tử có giá trị ban đầu bằng 0.<br />
 Cho m phép biến đổi, mỗi phép có dạng (u, v, k): tăng mỗi phần tử từ vị trí u đến vị trí v lên k đơn vị.<br />
 Cho q câu hỏi, mỗi câu có dạng (u, v): cho biết phần tử có giá trị lớn nhất thuộc đoạn [u, v]<br /><br />
-:Giới hạn<br />
+==== Giới hạn ====
 n, m, q <= 50000<br />
 k > 0<br />
 Giá trị của một phần tử luôn không vượt quá 2^31-1<br /><br />
-:Input<br />
+==== Input ====
 Dòng 1: n, m<br />
 m dòng tiếp theo, mỗi dòng chứa u, v, k cho biết một phép biến đổi<br />
 Dòng thứ m+2: p<br />
 p dòng tiếp theo, mỗi dòng chứa u, v cho biết một phép biến đổi<br /><br />
-:Output<br />
+==== Output ====
 Gồm p dòng chứa kết quả tương ứng cho từng câu hỏi.<br /><br />
-:Example<br />
+==== Ví dụ ====
 Input:<br />
  6 2
  1 3 2
@@ -24,8 +24,8 @@ Input:<br />
  3 4
 Output:<br />
  3
-:; Solution
-:; Code
+== Solution ==
+== Code ==
  #include <bits/stdc++.h>
  #define x first
  #define y second
