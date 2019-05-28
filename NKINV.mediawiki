@@ -1,0 +1,65 @@
+*Problem: VNSPOJ - NKINV
+*Tag: Graph - Segment Tree
+== Content: ==
+Cho một dãy số a1.. aN. Một nghịch thế là một cặp số u, v sao cho u < v và au > av. <br />
+Nhiệm vụ của bạn là đếm số nghịch thế. <br />
+
+==== Dữ liệu ====
+Dòng đầu ghi số nguyên dương N.<br />
+N dòng sau mỗi dòng ghi một số ai ( 1 ≤ i ≤ N ).
+
+==== Kết quả ====
+Ghi trên một dòng số M duy nhất là số nghịch thế.<br />
+
+==== Giới hạn ====
+Ghi trên một dòng số M duy nhất là số nghịch thế.<br />
+
+==== Ví dụ ====
+Input:
+ 3
+ 3
+ 1
+ 2
+Output:
+ 2
+
+== Solution ==
+== Code ==
+ #include <bits/stdc++.h>
+ #define maxn 500005
+ using namespace std;
+ int a,n,st[maxn],res,MAX;
+ void update(int node,int l,int r,int u)
+ {
+     if(u<l||u>r)
+         return;
+     if(l == r)
+     {
+         st[node]++;
+         return;
+     }
+     update(node*2,l,(l+r)/2,u);
+     update(node*2+1,(l+r)/2+1,r,u);
+     st[node] = st[node*2] + st[node*2+1];
+ } 
+ int get(int node,int l,int r,int u,int v)
+ {
+     if(v<l||u>r)
+         return 0;
+     if(u<=l&&r<=v)
+         return st[node];
+     int a = get(node*2,l,(l+r)/2,u,v);
+     int b = get(node*2+1,(l+r)/2+1,r,u,v);
+     return a+b;
+ }
+ int main()
+ {
+     cin>>n;
+     for(int i=1;i<=n;i++)
+     {
+         cin>>a;
+         res += get(1,1,60000,a+1,60000);
+         update(1,1,60000,a);
+     }
+     cout<<res;
+ }
