@@ -1,0 +1,30 @@
+*Problem: SPOJ - ITVTREE
+*Tag: Segment Tree
+:;Content:
+Cho một dãy số có độ dài N gồm các số nguyên ( đánh số từ 1 -> N ). Người ta có M yêu cầu gồm 2 loại sau:<br />
+1 i j : Thay phần tử thứ i bằng giá trị j.<br />
+2 i j : xuất ra tổng các phần tử trong dãy số, từ vị trí i đến vị trí j.<br /><br />
+:Input:
+Dòng đầu tiên chứa 2 số nguyên N và M.<br />
+Dòng thứ 2 chứa các phần tử của dãy.<br />
+M dòng cuối chứa các yêu cầu.<br /><br />
+:Output:
+Gồm một số dòng tương ứng là kết quả của các yêu cầu Q trong file input.<br /><br />
+:Giới hạn:
+1 <= n <= 10000<br />
+|ai| <= 1000 <br />
+1 <= m <= 100000 <br /><br />
+:Example:
+Input:
+ 5 3
+ 1 2 3 4 5
+ 2 2 3
+ 1 3 7
+ 2 1 4
+Output:
+ 5
+ 14
+
+:; Solution:
+
+:; Code:
