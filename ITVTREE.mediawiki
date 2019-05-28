@@ -1,20 +1,20 @@
 *Problem: SPOJ - ITVTREE
 *Tag: Segment Tree
-:;Content:
+== Content ==
 Cho một dãy số có độ dài N gồm các số nguyên ( đánh số từ 1 -> N ). Người ta có M yêu cầu gồm 2 loại sau:<br />
 1 i j : Thay phần tử thứ i bằng giá trị j.<br />
 2 i j : xuất ra tổng các phần tử trong dãy số, từ vị trí i đến vị trí j.<br /><br />
-:Input:
+==== Input: ====
 Dòng đầu tiên chứa 2 số nguyên N và M.<br />
 Dòng thứ 2 chứa các phần tử của dãy.<br />
 M dòng cuối chứa các yêu cầu.<br /><br />
-:Output:
+==== Output: ====
 Gồm một số dòng tương ứng là kết quả của các yêu cầu Q trong file input.<br /><br />
-:Giới hạn:
+==== Giới hạn: ====
 1 <= n <= 10000<br />
 |ai| <= 1000 <br />
 1 <= m <= 100000 <br /><br />
-:Example:
+==== Example: ====
 Input:
  5 3
  1 2 3 4 5
@@ -25,6 +25,57 @@ Output:
  5
  14
 
-:; Solution:
+== Solution: ==
 
-:; Code:
+== Code: ==
+ #include <bits/stdc++.h>
+ #define x first
+ #define y second
+ #define maxn 300005
+ using namespace std;
+ int a[maxn],st[maxn],n,m,q;
+ void make_st(int node,int l,int r) {
+     if(l==r) {
+         st[node]=a[l];
+         return;
+     }
+     make_st(2*node,l,(l+r)/2);
+     make_st(2*node+1,(l+r)/2+1,r);
+     st[node]=st[2*node]+st[2*node+1];
+ }
+ void update(int node,int l,int r,int u,int v) {
+     if(u<l||r<u)
+         return ;
+     if(l==r) {
+         a[l]=v;
+         st[node]=v;
+         return ;
+     }
+     update(2*node,l,(l+r)/2,u,v);
+     update(2*node+1,(l+r)/2+1,r,u,v);
+     st[node]=st[2*node]+st[2*node+1];
+ }
+ int get(int node,int l,int r,int u,int v) {
+     if(r<u||v<l)
+         return 0;
+     if(u<=l&&r<=v)
+         return st[node];
+     int a=get(2*node,l,(l+r)/2,u,v);
+     int b=get(2*node+1,(l+r)/2+1,r,u,v);
+     return a+b;
+ }
+ int main() {
+     cin>>n>>m;
+     for(int i=1;i<=n;i++)
+         cin>>a[i];
+     make_st(1,1,n);
+     while(m--)
+     {
+         int in,u,v;
+         cin>>in>>u>>v;
+         if(in == 1)
+             update(1,1,n,u,v);
+         else
+             cout<<get(1,1,n,u,v)<<endl;
+     }
+ }
