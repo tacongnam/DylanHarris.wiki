@@ -1,0 +1,73 @@
+*Problem: VNSPOJ - QMAX
+*Tag: Graph - Segment Tree
+:;Content
+Cho một dãy gồm n phần tử có giá trị ban đầu bằng 0.<br />
+Cho m phép biến đổi, mỗi phép có dạng (u, v, k): tăng mỗi phần tử từ vị trí u đến vị trí v lên k đơn vị.<br />
+Cho q câu hỏi, mỗi câu có dạng (u, v): cho biết phần tử có giá trị lớn nhất thuộc đoạn [u, v]<br /><br />
+:Giới hạn<br />
+n, m, q <= 50000<br />
+k > 0<br />
+Giá trị của một phần tử luôn không vượt quá 2^31-1<br /><br />
+:Input<br />
+Dòng 1: n, m<br />
+m dòng tiếp theo, mỗi dòng chứa u, v, k cho biết một phép biến đổi<br />
+Dòng thứ m+2: p<br />
+p dòng tiếp theo, mỗi dòng chứa u, v cho biết một phép biến đổi<br /><br />
+:Output<br />
+Gồm p dòng chứa kết quả tương ứng cho từng câu hỏi.<br /><br />
+:Example<br />
+Input:<br />
+ 6 2
+ 1 3 2
+ 4 6 3
+ 1
+ 3 4
+Output:<br />
+ 3
+:; Solution
+:; Code
+ #include <bits/stdc++.h>
+ #define x first
+ #define y second
+ #define maxn 300005
+ using namespace std;
+ int a[maxn],st[maxn],n,m,q;
+ void make_st(int node,int l,int r) {
+     if(l==r) {
+         st[node]=a[l];
+         return;
+     }
+     make_st(2*node,l,(l+r)/2);
+     make_st(2*node+1,(l+r)/2+1,r);
+     st[node]=max(st[2*node],st[2*node+1]);
+ }
+ int get(int node,int l,int r,int u,int v) {
+     if(r<u||v<l)
+         return INT_MIN;
+     if(u<=l&&r<=v)
+         return st[node];
+     int a=get(2*node,l,(l+r)/2,u,v);
+     int b=get(2*node+1,(l+r)/2+1,r,u,v);
+     return max(a,b);
+ }
+ main() 
+ {
+     cin>>n>>m;
+     for(int i=1;i<=m;i++)
+     {
+         int u,v,k;
+         cin>>u>>v>>k;
+         a[u]+=k;
+         a[v+1]-=k;
+     }
+     for(int i=1;i<=n;i++)
+         a[i]+=a[i-1];
+     make_st(1,1,n);
+     cin>>q;
+     while(q--)
+     {
+         int u,v;
+         cin>>u>>v;
+         cout<<get(1,1,n,u,v)<<endl;
+     }
+ }
