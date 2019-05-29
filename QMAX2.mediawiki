@@ -1,0 +1,71 @@
+*Problem: VNSPOJ - QMAX2
+*Tag: Graph - Segment Tree - BIT
+== Content: ==
+Tương tự QMAX <br />
+==== Input ====
+- n: số phần tử của dãy (n <= 50000). <br />
+- m: số lượng biến đổi và câu hỏi (m <= 100000).<br />
++) biến đổi có dạng: 0 x y value<br />
++) câu hỏi có dạng : 1 x y.<br />
+==== Output====
+Ghi ra trả lời cho lần lượt từng câu hỏi.<br />
+== Solution ==
+== Code ==
+    #include <bits/stdc++.h>
+    #define maxn 300005
+    using namespace std;
+    struct str
+    {
+        int x,val;
+    };
+    str st[maxn];
+    int n,m;
+    void down(int node)
+    {
+        int t = st[node].x;
+        st[node*2].x *= t;
+        st[node*2].val %= t;
+        st[node*2+1].x  t;
+        st[node*2+1].val %= t;
+        st[node].x=0;
+        return;
+    }
+    void update(int node,int l,int r,int u,int v,int val)
+    {
+        if(v<l||r<u)
+            return;
+        if(u<=l&&r<=v)
+        {
+            st[node].x = val;
+            st[node].val %= val;
+            return;
+        }
+        down(node);
+        update(node*2,l,(l+r)/2,u,v,val);
+        update(node*2+1,(l+r)/2+1,r,u,v,val);
+        st[node].val = max(st[node*2].val,st[node*2+1].val);
+    }
+    int get(int node,int l,int r,int u,int v)
+    {
+        if(v<l||r<u)
+            return INT_MIN;
+        if(u<=l&&r<=v)
+            return st[node].val;
+        down(node);
+        int a = get(node*2,l,(l+r)/2,u,v);
+        int b = get(node*2+1,(l+r)/2+1,r,u,v);
+        return max(a,b);
+    }
+    int main()
+    {
+        scanf("%d%d",&n,&m);
+        while(m--)
+        {
+            int in,x,y,val;
+            scanf("%d%d%d",&in,&x,&y);
+            if(in==0)
+                scanf("%d",&val),update(1,1,n,x,y,val);
+            else
+                printf("%d\n",get(1,1,n,x,y));
+        }
+    }
