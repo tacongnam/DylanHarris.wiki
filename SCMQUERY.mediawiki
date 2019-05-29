@@ -1,0 +1,116 @@
+*Problem: ADHOC - SCMQUERY
+*Tag: Graph - Segment Tree
+== Content: ==
+Cho dãy số nguyên dương a độ dài N, xử lý Q truy vấn gồm 1 trong 3 dạng:<br />
+1 l r: Tính tổng a[i] (i:l -> r) (1 <= l <= r <= N) <br />
+2 p x: Gán a[p] = x (1 <= p <= N, 1 <= x <= 10^9) <br />
+3 l r x: Gán a[i] = a[i] mod x (l <= i <= r, 1 <= x <= 10^9) <br />
+==== Dữ liệu ====
+Dòng 1: Số nguyên dương N và Q (1 ≤ N, Q ≤ 10^5). <br />
+- Dòng 2: N số nguyên dương biểu diễn dãy a (1 ≤ a[i] ≤ 10^9). <br />
+- Dòng 3..Q+2: Mỗi dòng là một truy vấn. <br />
+
+==== Kết quả ====
+Với mỗi truy vấn loại 1, in kết quả trên 1 dòng. <br />
+
+==== Ví dụ ====
+Input:
+ 5 5
+ 5 4 3 2 1
+ 3 3 5 2
+ 2 3 3
+ 1 1 5
+ 3 1 5 1
+ 1 2 4
+Output:
+ 13
+ 0
+
+== Solution ==
+Ta sử dụng cấu trúc cây IT. Ta dễ dàng sử lý được truy vấn 1 và truy vấn 2. Với truy vấn 3 ta cần xử lý khéo léo để tăng tốc. Ta sẽ update toàn bộ những nút trong đoạn từ L -> R bằng cách chỉ đi xuống những nút có tổng lớn hơn X ta giảm độ phức tạp xuống O(log2(n)).
+== Code ==
+    #include <bits/stdc++.h>
+    #define maxn 400005
+    #define int long long
+    using namespace std;
+    int st[maxn],n,m,in,a[maxn];
+    void make_st(int node,int l,int r)
+    {
+        if(l==r)
+        {
+            st[node] = a[l];
+            return;
+        }
+        make_st(node*2,l,(l+r)/2);
+        make_st(node*2+1,(l+r)/2+1,r);
+        st[node] = st[node*2] + st[node*2+1];
+    }
+    void update(int node,int l,int r,int u,int val)
+    {
+        if(u<l||u>r)
+            return;
+        if(l==r)
+        {
+            st[node] = val;
+            a[l] = val;
+            return;
+        }
+        update(node*2,l,(l+r)/2,u,val);
+        update(node*2+1,(l+r)/2+1,r,u,val);
+        st[node] = st[node*2] + st[node*2+1];
+    }
+    int get(int node,int l,int r,int u,int v)
+    {
+        if(v<l||r<u)
+            return 0;
+        if(u<=l&&r<=v)
+            return st[node];
+        int a = get(node*2,l,(l+r)/2,u,v);
+        int b = get(node*2+1,(l+r)/2+1,r,u,v);
+        return a + b;
+    }
+    void umod(int node,int l,int r,int u,int v,int mod)
+    {
+        if(v<l||r<u)
+            return;
+        if(u<=l && l==r && r<=v) // l là một lá nằm trong [u,v]
+        {
+            st[node]%=mod;
+            a[l] %= mod;
+            return;
+        }
+        if(st[node*2]>=mod)
+            umod(node*2,l,(l+r)/2,u,v,mod);
+        if(st[node*2+1]>=mod)
+            umod(node*2+1,(l+r)/2+1,r,u,v,mod);
+        st[node] = st[node*2] + st[node*2+1];
+    }
+    main()
+    {
+        scanf("%lld%lld",&n,&m);
+        for(int i=1;i<=n;i++)
+            scanf("%lld",&a[i]);
+        make_st(1,1,n);
+        while(m--)
+        {
+            scanf("%lld",&in);
+            if(in == 1)
+            {
+                int l,r;
+                scanf("%lld%lld",&l,&r);
+                printf("%lld\n",get(1,1,n,l,r));
+            }
+            else if(in == 2)
+            {
+                int p,x;
+                scanf("%lld%lld",&p,&x);
+                update(1,1,n,p,x);
+            }
+            else
+            {
+                int l,r,mod;
+                scanf("%lld%lld%lld",&l,&r,&mod);
+                umod(1,1,n,l,r,mod);
+            }
+        }
+    }
