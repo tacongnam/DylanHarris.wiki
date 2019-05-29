@@ -1,0 +1,42 @@
+*Problem: ADHOC - VPBRACKET; CODEFORCES - 380C
+*Tag: Graph - Segment Tree
+== Content: ==
+Một dãy ngoặc đúng được định nghĩa như sau:<br />
+- Xâu rỗng là 1 dãy ngoặc đúng.<br />
+- Nếu A là 1 dãy ngoặc đúng thì (A) là 1 dãy ngoặc đúng.<br />
+- Nếu A và B là dãy ngoặc đúng thì AB là 1 dãy ngoặc đúng.<br />
+Cho dãy ngoặc S độ dài N và Q truy vấn biểu diễn bởi 2 số nguyên l và r (1 ≤ l ≤ r ≤ N): Kiểm tra dãy ngoặc con S[l..r] có là dãy ngoặc đúng hay không ? <br />
+
+==== Dữ liệu ====
+- Dòng đầu tiên chứa 2 số nguyên dương N và Q (1 ≤ N, Q ≤ 10^5).<br />
+- Dòng thứ hai chứa dãy ngoặc S.<br />
+- Trong Q dòng tiếp theo, mỗi dòng chứa một truy vấn<br />
+
+==== Kết quả ====
+Với mỗi truy vấn, in trên một dòng "YES" nếu đúng, ngược lại in "NO"<br /><br />
+
+==== Ví dụ ====
+Input:
+ 7 3
+ ((())()
+ 3 4
+ 1 5
+ 2 7
+Output:
+ YES
+ NO
+ YES
+
+== Solution ==
+We will support the segments tree. At each vertex will be stored:<br />
+a[v] — the maximum length of the bracket subsequence<br />
+b[v] — how many there it open brackets that sequence doesn't contain<br />
+c[v] — how many there it closed brackets that sequence doesn't contain<br />
+If we want to combine two vertices with parameters (a1, b1, c1) and (a2, b2, c2), we can use the following rules:<br />
+t = min(b1, c2)<br />
+a = a1 + a2 + t<br />
+b = b1 + b2 - t<br />
+c = c1 + c2 - t<br />
+
+== Code ==
+ 
