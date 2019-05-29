@@ -14,7 +14,19 @@ You must find i and j such that x ≤ i, j ≤ y and i != j, such that the sum A
 ==== Input ====
 The first line of input consists of an integer N representing the length of the sequence. Next line consists of N space separated integers A[i]. Next line contains an integer Q, Q ≤ 10^5, representing the number of operations. Next Q lines contain the operations.<br />
 ==== Output====
-Output the maximum sum mentioned above, in a separate line, for each Query.
+Output the maximum sum mentioned above, in a separate line, for each Query. <br />
+==== Example ====
+Input
+ 5
+ 1 2 3 4 5
+ 6
+ Q 2 4
+ Q 2 5
+ U 1 6
+ Q 1 5
+ U 1 7
+ Q 1 5
+
 == Solution ==
 == Code ==
 
