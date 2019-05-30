@@ -1,0 +1,118 @@
+*Problem: AD - VPBRACKET
+*Tag: Graph - Segment Tree
+*Note: Tương tự CF 380C
+*Introduction:<br /> Input: VPBRACKET.inp <br /> Output: VPBRACKET.out <br />
+== Content: ==
+Một dãy ngoặc đúng được định nghĩa như sau:<br />
+Xâu rỗng là 1 dãy ngoặc đúng.<br />
+Nếu A là 1 dãy ngoặc đúng thì (A) là 1 dãy ngoặc đúng.<br />
+Nếu A và B là dãy ngoặc đúng thì AB là 1 dãy ngoặc đúng.<br />
+Cho dãy ngoặc S độ dài N và Q truy vấn biểu diễn bởi 2 số nguyên l và r (1 ≤ l ≤ r ≤ N): Kiểm tra dãy ngoặc con S[l..r] có là dãy ngoặc đúng hay không ?<br />
+
+==== Dữ liệu ====
+Dòng đầu tiên chứa 2 số nguyên dương N và Q (1 ≤ N, Q ≤ 10^5). <br />
+Dòng thứ hai chứa dãy ngoặc S.<br />
+Trong Q dòng tiếp theo, mỗi dòng chứa một truy vấn<br />
+
+==== Kết quả ====
+Với mỗi truy vấn, in trên một dòng "YES" nếu đúng, ngược lại in "NO".<br />
+
+==== Ví dụ ====
+Input:
+    7 3
+    ((())()
+    3 4
+    1 5
+    2 7
+Output:
+    YES
+    NO
+    YES
+
+== Solution ==
+(Solution bài 380C - CF) <br />
+We will support the segments tree. At each vertex will be stored:<br />
+a[v] — the maximum length of the bracket subsequence<br />
+b[v] — how many there it open brackets that sequence doesn't contain<br />
+c[v] — how many there it closed brackets that sequence doesn't contain<br />
+If we want to combine two vertices with parameters (a1, b1, c1) and (a2, b2, c2), we can use the following rules:<br />
+t = min(b1, c2)<br />
+a = a1 + a2 + t<br />
+b = b1 + b2 - t<br />
+c = c1 + c2 - t<br />
+
+== Code ==
+    #include <bits/stdc++.h>
+    #define maxn 100005
+    using namespace std;
+    //Initialization struct
+    struct Node
+    {
+        int ok,o,c;
+        make_Node(int okk,int open,int close)
+        {
+            ok = okk;
+            o = open;
+            c = close;
+        }
+    };
+    //Merge 2 nodes:
+    Node operator + (Node id1,Node id2)
+    {
+        Node res;
+        int temp = min(id1.o,id2.c);
+        res.ok = id1.ok + id2.ok + temp;
+        res.o = id1.o + id2.o - temp;
+        res.c = id1.c + id2.c - temp;
+        return res;
+    }
+    Node st[4*maxn+5];
+    int n,m;
+    char s[maxn];
+    //Initialization Segment Tree
+    void make_st(int node,int l,int r)
+    {
+        if(l==r)
+        {
+            if(s[l]=='(')
+                st[node].make_Node(0,1,0);
+            else
+                st[node].make_Node(0,0,1);
+            return;
+        }
+        make_st(node*2,l,(l+r)/2);
+        make_st(node*2+1,(l+r)/2+1,r);
+        st[node] = st[node*2] + st[node*2+1];
+    }
+    Node get(int node,int l,int r,int u,int v)
+    {
+        if(v<l||r<u)
+        {
+            Node a = {0,0,0};
+            return a;
+        }
+        if(u<=l&&r<=v)
+            return st[node];
+        Node a = get(node*2,l,(l+r)/2,u,v);
+        Node b = get(node*2+1,(l+r)/2+1,r,u,v);
+        return a + b;
+    }
+    main()
+    {
+        freopen("VPBRACKET.inp","r",stdin);
+        freopen("VPBRACKET.out","w",stdout);
+        scanf("%d%d",&n,&m);
+        for(int i=1;i<=n;i++)
+            scanf(" %c",&s[i]);
+        make_st(1,1,n);
+        while(m--)
+        {
+            int l,r;
+            scanf("%d%d",&l,&r);
+            Node res = get(1,1,n,l,r);
+            if(res.c == res.o && res.o == 0)
+                printf("YES\n");
+            else
+                printf("NO\n");
+        }
+    }
