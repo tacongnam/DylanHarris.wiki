@@ -1,7 +1,7 @@
 Welcome to the DylanHarris wiki!
-#  Hướng dẫn sử dụng wiki <br />
+= Hướng dẫn sử dụng wiki =
 Trên thanh Page, tại ô Find a Page.., nhập tên bài muốn tra, ví dụ QMAX, rồi nhấn vào tên bài để xem nội dung, solution, code
-# Cách nhập tên bài:
+= Cách nhập tên bài =
 ==== Đối với VNSPOJ - SPOJ: ====
 Nhập tên bài. VD: QMAX, NKLETTER,...
 ==== Đối với Codeforces: ====
