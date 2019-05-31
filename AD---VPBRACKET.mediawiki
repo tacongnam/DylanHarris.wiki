@@ -40,7 +40,8 @@ t = min(b1, c2)<br />
 a = a1 + a2 + t<br />
 b = b1 + b2 - t<br />
 c = c1 + c2 - t<br />
-*Cách 2: Tạo một mảng s[] cộng dồn các vị trí. Nếu ở vị trí đó là dấu '(' thì s[i] = s[i-1] + 1, nếu là ')' thì s[i] = s[i-1] - 1.<br />
+*Cách 2: 
+Tạo một mảng s[] cộng dồn các vị trí. Nếu ở vị trí đó là dấu '(' thì s[i] = s[i-1] + 1, nếu là ')' thì s[i] = s[i-1] - 1.<br />
 Điều kiện để dãy ngoặc từ l đến r là dãy ngoặc đúng là: <br />
 1. s[l-1] == s[r] (nghĩa là tổng cộng dồn trên đoạn l -> r bằng 0)
 2. Vị trí l phải là ngoặc mở, vị trí r phải là ngoặc đóng
