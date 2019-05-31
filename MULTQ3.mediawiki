@@ -1,0 +1,123 @@
+*Problem: SPOJ - MULTQ3
+*Tag: Graph - Segment Tree
+== Content ==
+There are N numbers a[0],a[1]..a[N - 1]. Initally all are 0. You have to perform two types of operations :<br /><br />
+1) Increase the numbers between indices A and B (inclusive) by 1. This is represented by the command "0 A B"<br />
+2) Answer how many numbers between indices A and B (inclusive) are divisible by 3. This is represented by the command "1 A B"<br />
+==== Input: ====
+The first line contains two integers, N and Q. Each of the next Q lines are either of the form "0 A B" or "1 A B" as mentioned above.<br /><br />
+==== Output: ====
+Output 1 line for each of the queries of the form "1 A B" containing the required answer for the corresponding query<br /><br />
+==== Constraints ====
+1 <= N <= 100000 <br />
+1 <= Q <= 100000 <br />
+0 <= A <= B <= N - 1 <br />
+==== Example: ====
+Input:
+ 4 7
+ 1 0 3
+ 0 1 2
+ 0 1 3
+ 1 0 0
+ 0 0 3
+ 1 3 3
+ 1 0 3
+Output:
+ 4
+ 1
+ 0
+ 2
+
+== Solution: ==
+
+== Code: ==
+    #include <bits/stdc++.h>
+    #define maxn 100005
+    #define swapx(a,b,c) swap(b,c),swap(a,b);
+    using namespace std;
+    struct str
+    {
+        int d0,d1,d2,q;
+    };
+    str operator + (str a,str b)
+    {
+        str res;
+        res.d0 = a.d0 + b.d0;
+        res.d1 = a.d1 + b.d1;
+        res.d2 = a.d2 + b.d2;
+        res.q = 0;
+        return res;
+    }
+    str st[4*maxn+5];
+    int n,m;
+    void down(int node)
+    {
+        int t = st[node].q;
+        if(t%3==0)
+            return;
+        if(t%3==1 || t%3==2)
+        {
+            swapx(st[node*2].d0,st[node*2].d1,st[node*2].d2);
+            swapx(st[node*2+1].d0,st[node*2+1].d1,st[node*2+1].d2);
+            st[node*2].q += st[node].q;
+            st[node*2+1].q += st[node].q;
+        }
+        if(t%3==2)
+        {
+            swapx(st[node*2].d0,st[node*2].d1,st[node*2].d2);
+            swapx(st[node*2+1].d0,st[node*2+1].d1,st[node*2+1].d2);
+        }
+        st[node].q = 0;
+    }
+    void make_st(int node,int l,int r)
+    {
+        if(l==r)
+        {
+            str h = {1,0,0,0};
+            st[node] = h;
+            return;
+        }
+        make_st(node*2,l,(l+r)/2);
+        make_st(node*2+1,(l+r)/2+1,r);
+        st[node] = st[node*2] + st[node*2+1];
+    }
+    void update(int node,int l,int r,int u,int v)
+    {
+        if(v<l||r<u)
+            return;
+        if(u<=l&&r<=v)
+        {
+            st[node].q ++;
+            swapx(st[node].d0,st[node].d1,st[node].d2);
+            return;
+        }
+        down(node);
+        update(node*2,l,(l+r)/2,u,v);
+        update(node*2+1,(l+r)/2+1,r,u,v);
+        st[node] = st[node*2] + st[node*2+1];
+    }
+    int get(int node,int l,int r,int u,int v)
+    {
+        if(v<l||r<u)
+            return 0;
+        if(u<=l&&r<=v)
+            return st[node].d0;
+        down(node);
+        int a = get(node*2,l,(l+r)/2,u,v);
+        int b = get(node*2+1,(l+r)/2+1,r,u,v);
+        return a + b;
+    }
+    int main()
+    {
+        scanf("%d%d",&n,&m);
+        make_st(1,1,n);
+        while(m--)
+        {
+            int in,x,y;
+            scanf("%d%d%d",&in,&x,&y);
+            if(in==0)
+                update(1,1,n,x+1,y+1);
+            else
+                printf("%d\n",get(1,1,n,x+1,y+1));
+        }
+    }
