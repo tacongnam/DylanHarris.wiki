@@ -1,0 +1,99 @@
+*Problem: SPOJ - BONES
+*Tag: Graph - Segment Tree
+== Content ==
+World is getting more evil and it's getting tougher to get into the Evil League of Evil. Since the legendary Bad Horse has retired, now you have to correctly answer the evil questions of Dr. Horrible, who has a PhD in horribleness (but not in Computer Science). You are given an array of N elements, which are initially all 0. After that you will be given C commands. They are -<br />
+* 0 p q v - you have to add v to all numbers in the range of p to q (inclusive), where p and q are two indexes of the array.<br />
+* 1 p q - output a line containing a single integer which is the sum of all the array elements between p and q (inclusive)<br />
+==== Input: ====
+In the first line you'll be given T, number of test cases.<br />
+Each test case will start with N (N <= 100 000) and C (C <= 100 000). After that you'll be given C commands in the format as mentioned above. 1 <= p, q <= N and 1 <= v <= 10^7.<br />
+==== Output: ====
+Print the answers of the queries.<br />
+==== Example: ====
+Input:
+ 1
+ 8 6
+ 0 2 4 26
+ 0 4 8 80
+ 0 4 5 20
+ 1 8 8 
+ 0 5 7 14
+ 1 4 8
+Output:
+ 80
+ 508
+
+== Solution: ==
+
+== Code: ==
+     #include <bits/stdc++.h>
+    #define maxn 100005
+    #define int long long
+    using namespace std;
+    struct Node
+    {
+        int val,x;
+    } st[4*maxn+5];
+    int n,m,q,t;
+    void down(int id,int l,int r)
+    {
+        int q = st[id].x;
+        int mid = (l+r)/2;
+        st[id*2].val += q*(mid-l+1);
+        st[id*2].x += q;
+        st[id*2+1].val += q*(r-mid);
+        st[id*2+1].x += q;
+        st[id].x = 0;
+    }
+    void update(int id,int l,int r,int u,int v,int val)
+    {
+        if(r<u||v<l)
+            return;
+        if(u<=l&&r<=v)
+        {
+            st[id].val += val*(r-l+1);
+            st[id].x += val;
+            return;
+        }
+        down(id,l,r);
+        update(id*2,l,(l+r)/2,u,v,val);
+        update(id*2+1,(l+r)/2+1,r,u,v,val);
+        st[id].val = st[id*2].val + st[id*2+1].val;
+    }
+    int get(int id,int l,int r,int u,int v)
+    {
+        if(r<u||v<l)
+            return 0;
+        if(u<=l&&r<=v)
+            return st[id].val;
+        down(id,l,r);
+        int a = get(id*2,l,(l+r)/2,u,v);
+        int b = get(id*2+1,(l+r)/2+1,r,u,v);
+        return a + b;
+    }
+    main()
+    {
+        scanf("%lld",&t);
+        while(t--)
+        {
+            scanf("%lld%lld",&n,&m);
+            for(int i=1; i<=m; i++)
+            {
+                int in;
+                scanf("%lld",&in);
+                if(in == 0)
+                {
+                    int x,y,z;
+                    scanf("%lld%lld%lld",&x,&y,&z);
+                    update(1,1,n,x,y,z);
+                }
+                else
+                {
+                    int u,v;
+                    scanf("%lld%lld",&u,&v);
+                    printf("%lld\n",get(1,1,n,u,v));
+                }
+            }
+            memset(st,(0,0),sizeof(st));
+        }
+    }
