@@ -24,9 +24,10 @@ Output:
  508
 
 == Solution: ==
+- Sử dụng Segment Tree với Lazy Update để thực hiện các truy vấn. Chú ý: Nếu node st[i] quản lý các node từ l -> r trong dãy ban đầu thì khi thực hiện truy vấn trên đoạn này, thì st[i] phải tăng lên val*(r-l+1), với val là giá trị tăng lên của một node <br />
 
 == Code: ==
-     #include <bits/stdc++.h>
+    #include <bits/stdc++.h>
     #define maxn 100005
     #define int long long
     using namespace std;
