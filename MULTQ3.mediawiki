@@ -29,7 +29,7 @@ Output:
  2
 
 == Solution: ==
-
+- Xây dựng mảng cây với các giá trị .du0, .du1, .du2, q (lần lượt là số node có giá trị khi chia 3 dư 0, 1, 2 và số lần biến đổi trên đoạn mà node đấy quản lý). Sử dụng segment tree với Lazy Update để thực hiện các truy vấn (chú ý: trong hàm down (hàm biến đổi trong lazy update), chỉ cần swap các biến cho nhau - xem trong phần code dưới đây) <br />
 == Code: ==
     #include <bits/stdc++.h>
     #define maxn 100005
