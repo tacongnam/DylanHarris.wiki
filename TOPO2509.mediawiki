@@ -1,5 +1,5 @@
-*Problem: VNSPOJ - GRAPH_
-*Tag: Graph - Critical Edge - Node
+*Problem: SPOJ - TOPO2509
+*Tag: Graph - Topo
 == Content ==
 Xét đồ thị có hướng không chu trình (Directed Acyclic Graph - DAG). Cho đồ thị G(E, V). Hãy tìm cách đánh số lại các đỉnh của đồ thị sao cho chỉ có cung nối từ đỉnh có chỉ số nhỏ đến cung có chỉ số lớn hơn.
 <br /><br />
