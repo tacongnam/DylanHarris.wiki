@@ -34,7 +34,7 @@ Output:
  5
  NO
 == Solution ==
-
+Đây là một bài DIJKSTRA cơ bản
 == Code ==
     #include <bits/stdc++.h>
     #define maxn 10005
