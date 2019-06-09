@@ -2,7 +2,7 @@ Các tag:
 === Graph - Critical Edge - Node ===
 [[GRAPH_]] <br />
 === Graph - Segment Tree ===
-[[AD VPBRACKET]] <br />
+[[AD - VPBRACKET]] <br />
 [[AREA]] <br />
 [[CF 380C]] <br />
 [[GSS1]] <br />
