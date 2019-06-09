@@ -3,7 +3,7 @@ Welcome to the DylanHarris wiki!
 Trên thanh Page, tại ô Find a Page.., nhập tên bài muốn tra, ví dụ QMAX, rồi nhấn vào tên bài để xem nội dung, solution, code
 = Cách nhập tên bài =
 == Cách 1 ==
-Vào <a href="bit.ly/dhwikicode"> #TAG <a/>, tìm loại bài muốn làm, rồi nhập tên bài tại ô Find a Page
+Vào [[#TAG]], tìm loại bài muốn làm, rồi nhập tên bài tại ô Find a Page
 == Cách 2 ==
 ==== Đối với VNSPOJ - SPOJ: ====
 Nhập tên bài. VD: QMAX, NKLETTER,...
