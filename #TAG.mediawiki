@@ -1,38 +1,38 @@
 Các tag:
 === Graph - Critical Edge - Node ===
-GRAPH_ <br />
+[[GRAPH_]] <br />
 === Graph - Segment Tree ===
-AD VPBRACKET <br />
-AREA <br />
-CF 380C <br />
-GSS1 <br />
-GSS3 <br />
-HORRIBLE <br />
-ITVTREE <br />
-KGSS <br />
-KQUERY <br />
-MULTQ3 <br />
-NKINV <br />
-NKLINEUP <br />
-POSTERS <br />
-QMAX <br />
-QMAX2 <br />
-SCMQUERY <br />
+[[AD VPBRACKET]] <br />
+[[AREA]] <br />
+[[CF 380C]] <br />
+[[GSS1]] <br />
+[[GSS3]] <br />
+[[HORRIBLE]] <br />
+[[ITVTREE]] <br />
+[[KGSS]] <br />
+[[KQUERY]] <br />
+[[MULTQ3]] <br />
+[[NKINV]] <br />
+[[NKLINEUP]] <br />
+[[POSTERS]] <br />
+[[QMAX]] <br />
+[[QMAX2]] <br />
+[[SCMQUERY]] <br />
 === Graph - BIT ===
-KGSS <br />
-QMAX2 <br />
+[[KGSS]] <br />
+[[QMAX2]] <br />
 === Graph - Topo on Graph ===
-TOPO2509 <br />
+[[TOPO2509]] <br />
 === Graph - Dijkstra ===
-EZDIJKST <br />
+[[EZDIJKST]] <br />
 === DP ===
-AMSSEQ <br />
+[[AMSSEQ]] <br />
 === Sort ===
-AREA <br />
+[[AREA]] <br />
 === Greedy ===
-AUCTION <br />
-BONES <br />
+[[AUCTION]] <br />
+[[BONES]] <br />
 === STL - Map ===
-POSTERS <br />
+[[POSTERS]] <br />
 === Binary Search ===
-POSTERS <br />
+[[POSTERS]] <br />
