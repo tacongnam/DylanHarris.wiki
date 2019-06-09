@@ -82,7 +82,6 @@ Output:
      int b = get(node*2+1,(l+r)/2+1,r,u,v);
      return a+b;
  }
-  
  main()
  {
      scanf("%d",&n);
