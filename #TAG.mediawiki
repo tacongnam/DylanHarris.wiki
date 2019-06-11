@@ -29,6 +29,7 @@ Các tag:
 [[AMSSEQ]] <br />
 [[LIQ]] <br />
 [[LIS]] <br />
+[[QBSQUARE]] <br />
 === Sort ===
 [[AREA]] <br />
 === Greedy ===
