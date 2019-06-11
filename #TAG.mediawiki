@@ -28,6 +28,7 @@ Các tag:
 === DP ===
 [[AMSSEQ]] <br />
 [[LIQ]] <br />
+[[LIS]] <br />
 === Sort ===
 [[AREA]] <br />
 === Greedy ===
@@ -37,3 +38,4 @@ Các tag:
 [[POSTERS]] <br />
 === Binary Search ===
 [[POSTERS]] <br />
+[[LIS]] <br />
