@@ -18,7 +18,8 @@ Output:
 == Solution: ==
 Gọi F[i] là độ dài của dãy con tăng dài nhất kết thúc bằng phần tử a[i]. Khi đó <br />
 F[i]= 1 hoặc F[i] = max(F[j]+1) với (j: 1 -> i-1, a[i] > a[j]) <br />
-Kết quả bài toán là Max(F[i]) với (i: 1 -> n).  <br /><br >
+Kết quả bài toán là Max(F[i]) với (i: 1 -> n).<br />
+P/s: Còn một cách khác nhanh hơn nhưng không truy vết tìm ra được dãy con tăng dài nhất. Xem thêm bài [[LIS]]  <br /><br >
 == Code: ==
     #include <bits/stdc++.h>
     #define maxn 10005
