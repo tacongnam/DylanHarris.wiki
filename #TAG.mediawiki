@@ -27,6 +27,7 @@ Các tag:
 [[EZDIJKST]] <br />
 === DP ===
 [[AMSSEQ]] <br />
+[[LIQ]] <br />
 === Sort ===
 [[AREA]] <br />
 === Greedy ===
