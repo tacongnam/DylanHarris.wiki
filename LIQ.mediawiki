@@ -1,0 +1,41 @@
+*Problem: VNSPOJ - LIQ
+*Tag: DP 
+== Content ==
+Cho một dãy số nguyên gồm N phần tử A[1], A[2], ... A[N]. <br />
+Biết rằng dãy con tăng đơn điệu là 1 dãy A[i1],... A[ik] thỏa mãn i1 < i2 < ... < ik và A[i1] < A[i2] < .. < A[ik]. Hãy cho biết dãy con tăng đơn điệu dài nhất của dãy này có bao nhiêu phần tử?  <br /><br />
+==== Input: ====
+Dòng 1 gồm 1 số nguyên là số N (1 ≤ N ≤ 1000).<br />
+Dòng thứ 2 ghi N số nguyên A[1], A[2], .. A[N] (1 ≤ A[i] ≤ 10000).<br /><br />
+==== Output: ====
+Ghi ra độ dài của dãy con tăng đơn điệu dài nhất.<br /><br />
+==== Example: ====
+Input:
+ 6
+ 1 2 5 4 6 2 
+Output:
+ 4
+
+== Solution: ==
+Gọi F[i] là độ dài của dãy con tăng dài nhất kết thúc bằng phần tử a[i]. Khi đó <br />
+F[i]= 1 hoặc F[i] = max(F[j]+1) với (j: 1 -> i-1, a[i] > a[j]) <br />
+Kết quả bài toán là Max(F[i]) với (i: 1 -> n).  <br /><br >
+== Code: ==
+    #include <bits/stdc++.h>
+    #define maxn 10005
+    using namespace std;
+    int n,a[maxn],F[maxn],res;
+    int main()
+    {
+        cin>>n;
+        for(int i=1;i<=n;i++)
+            cin>>a[i];
+        for(int i=1;i<=n;i++)
+        {
+            F[i] = 1;
+            for(int j=1;j<i;j++)
+                if(a[j] < a[i])
+                    F[i] = max(F[i],F[j]+1);
+            res = max(F[i],res);
+        }
+        cout<<res;
+    }
