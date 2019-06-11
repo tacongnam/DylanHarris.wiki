@@ -1,0 +1,59 @@
+*Problem: VNSPOJ - QBSQUARE
+*Tag: DP
+== Content ==
+Cho một bảng kích thước MxN, được chia thành lưới ô vuông đơn vị M dòng N cột ( 1 <= M, N <= 1000 )<br />
+Trên các ô của bảng ghi số 0 hoặc 1. Các dòng của bảng được đánh số 1, 2... M theo thứ tự từ trên xuống dưới và các cột của bảng được đánh số 1, 2..., N theo thứ tự từ trái qua phải<br />
+Yêu cầu:<br />
+Hãy tìm một hình vuông gồm các ô của bảng thoả mãn các điều kiện sau:<br />
+1 - Hình vuông là đồng nhất: tức là các ô thuộc hình vuông đó phải ghi các số giống nhau (0 hoặc 1)<br />
+2 - Cạnh hình vuông song song với cạnh bảng.<br />
+3 - Kích thước hình vuông là lớn nhất có thể<br /><br />
+==== Input: ====
+Dòng 1: Ghi hai số m, n<br />
+M dòng tiếp theo, dòng thứ i ghi N số mà số thứ j là số ghi trên ô (i, j) của bảng <br /><br />
+==== Output: ====
+Gồm 1 dòng duy nhất ghi kích thước cạnh của hình vuông tìm được<br /><br />
+==== Example: ====
+Input:
+ 11 13
+ 0 0 0 0 0 1 0 0 0 0 0 0 0
+ 0 0 0 0 1 1 1 0 0 0 0 0 0
+ 0 0 1 1 1 1 1 1 1 0 0 0 0
+ 0 0 1 1 1 1 1 1 1 0 0 0 0
+ 0 1 1 1 1 1 1 1 1 1 0 0 0
+ 1 1 1 1 1 1 1 1 1 1 1 0 0
+ 0 1 1 1 1 1 1 1 1 1 0 0 0
+ 0 0 1 1 1 1 1 1 1 0 0 0 0
+ 0 0 1 1 1 1 1 1 1 0 0 0 0
+ 0 0 0 0 1 1 1 0 0 0 0 1 1
+ 0 0 0 0 0 1 0 0 0 0 0 1 1 
+Output:
+ 7
+
+== Solution: ==
+Gọi F[i][j] là độ dài cạnh hình vuông lớn nhất có chứa ô vuông góc dưới bên phải là ô a[i][j]. Khi đó<br />
+Nếu: a[i][j] = a[i-1][j] = a[i][j-1] = a[i-1][j-1] với mọi (i,j : 2 -> m,n) thì <br />
+F[i][j] = min(F[i-1][j],F[i][j-1],F[i-1][j-1] <br />
+Nếu không thì F[i][j] = 1 (Có thể vẽ hình để xem chi tiết) <br />
+Kết quả res = max(F[i][j]), với res(min) = 1<br /><br >
+== Code: ==
+    #include <bits/stdc++.h>
+    #define maxn 1005
+    #define minn(a,b,c) min(a,min(b,c))
+    using namespace std;
+    int a[maxn][maxn],F[maxn][maxn],res=1,m,n;
+    int main()
+    {
+        cin>>m>>n;
+        for(int i=1;i<=m;i++)
+            for(int j=1;j<=n;j++)
+                cin>>a[i][j], F[i][j] = 1;
+        for(int i=2;i<=m;i++)
+            for(int j=2;j<=n;j++)
+        {
+            if(a[i][j] == a[i-1][j] && a[i][j] == a[i][j-1] && a[i][j] == a[i-1][j-1])
+                F[i][j] = minn(F[i-1][j],F[i][j-1],F[i-1][j-1]) + 1;
+            res = max(F[i][j],res);
+        }
+        cout<<res;
+    }
