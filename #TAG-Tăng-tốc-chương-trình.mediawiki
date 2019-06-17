@@ -1,5 +1,12 @@
 Việc lưu trữ thông tin cần nhớ sao cho có thể lấy lại chúng một cách nhanh nhất là một trong các kỹ năng cơ bản đầu tiên để có thể có một chương trình hiệu quả.
 = Các bài toán về tăng tốc chương trình =
 [[AD SUP1]] <br />
-[[AD SUP1]] <br />
-[[AD SUP1]] <br />
+[[AD SUP2]] <br />
+[[AD SUP3]] <br />
+[[AD SUP4]] <br />
+[[AD SUP5]] <br />
+[[AD SUP6]] <br />
+[[AD SUP7]] <br />
+[[AD SUP8]] <br />
+[[AD SUP9]] <br />
+[[AD SUP10]] <br />
