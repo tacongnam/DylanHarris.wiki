@@ -1,5 +1,5 @@
 *Problem: AD - SUP1
-*Tag: DP, [[Tăng tốc chương trình]]
+*Tag: DP, [[#TAG Tăng tốc chương trình]]
 == Content ==
 Cho mảng n số nguyên dương a1, a2, ..., an (n≤10^6, ai≤10^6) và số nguyên dương S (S≤10^6). Hãy đếm xem có bao nhiêu cặp ai,aj thỏa mãn ai+aj=S.<br /><br />
 ==== Input: ====
