@@ -1,5 +1,6 @@
 *Problem: AD - GENPERMUTATIONS - Generate Permutations
 *Tag: [[Các kỹ thuật nâng cao trong C++]]
+*Time limit: 2s
 == Content ==
 Cho số nguyên dương n và k. Hãy in ra k hoán vị đầu tiên (theo thứ tự từ điển) của tập hợp các số từ 1 đến n
 ==== Input: ====
@@ -9,7 +10,7 @@ k dòng. Tại dòng thứ i có dạng: i. (Hoán vị thứ i của tập hợ
 ==== Yêu cầu: ====
 Sử dụng hàm next_permutation()
 ==== Giới hạn: ====
-n <= 100000, k <= 100. Đảm bảo k luôn nhỏ hơn hoặc bằng số hoán vị của tập hợp từ 1 đến n.
+n <= 10000, k <= 100. Đảm bảo k luôn nhỏ hơn hoặc bằng số hoán vị của tập hợp từ 1 đến n.
 ==== Example: ====
 Input:
  3 4
