@@ -1,4 +1,4 @@
-== Hàm next_permutation() ==
+== 1. Hàm next_permutation() ==
  std::next_permutation
 Tiêu chuẩn: 
  template <class BidirectionalIterator>
@@ -39,4 +39,4 @@ After loop: 1 2 3
 
 Độ phức tạp: O(2 ^ n)
 '''Tương tự:'''
- Hàm prev_permutation(): Giống như next_permutation() nhưng sắp xếp theo thứ tự từ điển giảm dần
+Hàm prev_permutation(): Giống như next_permutation() nhưng sắp xếp theo thứ tự từ điển giảm dần
