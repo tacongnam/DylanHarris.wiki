@@ -1,5 +1,5 @@
 *Problem: AD - GENPERMUTATIONS - Generate Permutations
-*Tag: [[# Các kỹ thuật nâng cao trong C++]]
+*Tag: [[# Các hàm nâng cao trong C++]]
 *Time limit: 2s
 == Content ==
 Cho số nguyên dương n và k. Hãy in ra k hoán vị đầu tiên (theo thứ tự từ điển) của tập hợp các số từ 1 đến n
