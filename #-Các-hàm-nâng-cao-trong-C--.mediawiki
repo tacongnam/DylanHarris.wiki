@@ -1,0 +1,41 @@
+== 1. Hàm next_permutation() ==
+ std::next_permutation
+Tiêu chuẩn: 
+ template <class BidirectionalIterator>
+   bool next_permutation (BidirectionalIterator first,
+                          BidirectionalIterator last);	
+Tuỳ chọn: 
+ template <class BidirectionalIterator, class Compare>
+   bool next_permutation (BidirectionalIterator first,
+                          BidirectionalIterator last, Compare comp);
+
+''' Công dụng:'''
+* Sắp xếp lại khoảng <nowiki>[first,last)</nowiki> thành hoán vị tiếp theo theo thứ tự từ điển tăng dần. <br /><br />
+* Phép so sánh sử dụng toán tử < cho phiên bản tiêu chuẩn, hoặc comp cho phiên bản tuỳ chọn.<br /><br />
+* Nếu hàm có thể xác định được hoán vị tiếp theo, nó sẽ sắp xếp lại các phần tử và trả về true. Nếu không thể (nghĩa là đã đạt được hoán vị lớn nhất theo thứ tự từ điển) thì nó sẽ sắp xếp thứ tự theo ban đầu (sort theo thứ tự tăng dần) và trả về false <br /><br />
+''''' Example '''''
+ // next_permutation example
+ #include <iostream>     // std::cout
+ #include <algorithm>    // std::next_permutation, std::sort 
+ int main () {
+   int myints[] = {1,2,3};
+ std::sort (myints,myints+3);
+ std::cout << "The 3! possible permutations with 3 elements:\n";
+ do {
+    std::cout << myints[0] << ' ' << myints[1] << ' ' << myints[2] << '\n';
+  } while ( std::next_permutation(myints,myints+3) );
+  std::cout << "After loop: " << myints[0] << ' ' << myints[1] << ' ' << myints[2] << '\n';
+  return 0;
+ }
+Output:
+ The 3! possible permutations with 3 elements:
+ 1 2 3
+ 1 3 2
+ 2 1 3
+ 2 3 1
+ 3 1 2
+ 3 2 1
+After loop: 1 2 3
+
+Độ phức tạp: O(2 ^ n)
+Tương tự: [[#Hàm pre_permutation]]
