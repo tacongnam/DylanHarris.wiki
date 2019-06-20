@@ -7,13 +7,12 @@ Tiêu chuẩn:
 Tuỳ chọn: 
  template <class BidirectionalIterator, class Compare>
    bool next_permutation (BidirectionalIterator first,
-                          BidirectionalIterator last, Compare comp);
-
-=== ''' Công dụng:''' ===
+                          BidirectionalIterator last, Compare comp)
+''' Công dụng:'''
 * Sắp xếp lại khoảng <nowiki>[first,last)</nowiki> thành hoán vị tiếp theo theo thứ tự từ điển tăng dần. <br /><br />
 * Phép so sánh sử dụng toán tử < cho phiên bản tiêu chuẩn, hoặc comp cho phiên bản tuỳ chọn.<br /><br />
 * Nếu hàm có thể xác định được hoán vị tiếp theo, nó sẽ sắp xếp lại các phần tử và trả về true. Nếu không thể (nghĩa là đã đạt được hoán vị lớn nhất theo thứ tự từ điển) thì nó sẽ sắp xếp thứ tự theo ban đầu (sort theo thứ tự tăng dần) và trả về false <br /><br />
-==== ''''' Example ''''' ====
+''''' Example '''''
  // next_permutation example
  #include <iostream>     // std::cout
  #include <algorithm>    // std::next_permutation, std::sort 
@@ -39,7 +38,7 @@ After loop: 1 2 3
 
 Độ phức tạp: O(2 ^ n)
 
-=== '''Tương tự:''' ===
+'''Tương tự:'''
 Hàm prev_permutation(): Giống như next_permutation() nhưng sắp xếp theo thứ tự từ điển giảm dần
 
 '''Bài tập: ''' [[AD GENPERMUTATIONS]]
