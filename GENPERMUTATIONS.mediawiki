@@ -3,9 +3,9 @@
 == Content ==
 Cho số nguyên dương n và k. Hãy in ra k hoán vị đầu tiên (theo thứ tự từ điển) của tập hợp các số từ 1 đến n
 ==== Input: ====
-Dòng 1: 2 Số nguyên dương n và k<br />
+Dòng 1: 2 Số nguyên dương n và k
 ==== Output: ====
-k dòng. Tại dòng thứ i có dạng: i. (Hoán vị thứ i của tập hợp theo thứ tự từ điển) <br /><br />
+k dòng. Tại dòng thứ i có dạng: i. (Hoán vị thứ i của tập hợp theo thứ tự từ điển)
 ==== Yêu cầu: ====
 Sử dụng hàm next_permutation()
 ==== Giới hạn: ====
