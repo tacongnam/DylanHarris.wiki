@@ -1,4 +1,4 @@
-*Problem: AD - GENPERMUTATIONS
+*Problem: AD - GENPERMUTATIONS - Generate Permutations
 *Tag: [[Các kỹ thuật nâng cao trong C++]]
 == Content ==
 Cho số nguyên dương n và k. Hãy in ra k hoán vị đầu tiên (theo thứ tự từ điển) của tập hợp các số từ 1 đến n
