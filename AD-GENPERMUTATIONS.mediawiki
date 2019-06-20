@@ -8,7 +8,7 @@ Dòng 1: 2 Số nguyên dương n và k
 ==== Output: ====
 k dòng. Tại dòng thứ i có dạng: i. (Hoán vị thứ i của tập hợp theo thứ tự từ điển)
 ==== Yêu cầu: ====
-Sử dụng hàm [# Các hàm nâng cao trong cpp #1.Hàm next_permutation|next_permutation()]]
+Sử dụng hàm next_permutation() (xem thêm tại [[# Các hàm nâng cao trong cpp]])
 ==== Giới hạn: ====
 n <= 10000, k <= 100. Đảm bảo k luôn nhỏ hơn hoặc bằng số hoán vị của tập hợp từ 1 đến n.
 ==== Example: ====
