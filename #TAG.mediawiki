@@ -3,6 +3,7 @@ Các tag:
 Xem bài [[#Tag For Graph]]
 === DP ===
 [[AMSSEQ]] <br />
+[[LATGACH]] <br />
 [[LATGACH4]] <br />
 [[LIQ]] <br />
 [[LIS]] <br />
@@ -19,3 +20,7 @@ Xem bài [[#Tag For Graph]]
 [[LIS]] <br />
 === Matrix ===
 [[LATGACH4]] <br />
+=== String ===
+[[LATGACH]] <br />
+=== Bignum ===
+[[LATGACH]] <br />
