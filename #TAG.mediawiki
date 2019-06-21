@@ -3,6 +3,7 @@ Các tag:
 Xem bài [[#Tag For Graph]]
 === DP ===
 [[AMSSEQ]] <br />
+[[LATGACH4]] <br />
 [[LIQ]] <br />
 [[LIS]] <br />
 [[QBSQUARE]] <br />
@@ -16,3 +17,5 @@ Xem bài [[#Tag For Graph]]
 === Binary Search ===
 [[POSTERS]] <br />
 [[LIS]] <br />
+=== Matrix ===
+[[LATGACH4]] <br />
