@@ -26,9 +26,8 @@ Mỗi nút Segment Tree lúc này lưu hai biến cnt và len lần lượt có 
 Và ở đây do là trục tọa độ, để dễ dàng hơn ta chuyển thành đoạn trên trục, như (0->1) = 1; (1->2) = 2; … do đó với một HCN có hai thông số y1, y2 (y1 <= y2) thì nó sẽ bắt đầu từ đoạn y1 đến đoạn y2-1, trong trường hợp y1 == y2 thì ta không làm gì hết.<br /><br />
 Lúc này, với thao tác lấy tổng chiều dài trên cả trục y thì ta chỉ cần gọi t[1].len. Còn với thao tác update trên một đoạn, ta cộng số lượng HCN vào nút (1, với mở hoặc -1, nếu như là đóng). Với một nút có đoạn nằm trong đoạn update, thì nếu như đoạn này là mở thì toàn bộ đoạn này được phủ nên t[k].len = r-l+1, trong trường hợp ngược lại, nếu đoạn này không còn HCN phủ cả đoạn nữa (ứng với trường hợp là cạnh đóng) thì ta truy xuất đến hai nút con để lấy tổng chiều dài các HCN khác (lưu ý là nếu truy xuất đến nút lá, l == r, thì t[k].len = 0 do không còn HCN nào nữa).<br /><br />
 Việc combine hai nút chỉ là kiểm tra xem còn HCN hay không, nếu không thì lấy hai nút lá.<br /><br />
-P/s: Đọc cái solution này hơi mệt... có thể xem thêm code để hiểu hơn. <br />
 == Code ==
-        #include <bits/stdc++.h>
+    #include <bits/stdc++.h>
     #define maxn 10005
     #define maxst 30005
     #define int long long
