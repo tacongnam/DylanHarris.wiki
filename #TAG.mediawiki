@@ -3,6 +3,7 @@ Các tag:
 Xem bài [[#Tag For Graph]]
 === DP ===
 [[AMSSEQ]] <br />
+[[DHLOCO]] <br />
 [[LATGACH]] <br />
 [[LATGACH4]] <br />
 [[LIQ]] <br />
@@ -19,6 +20,7 @@ Xem bài [[#Tag For Graph]]
 [[POSTERS]] <br />
 [[LIS]] <br />
 === Matrix ===
+[[DHLOCO]] <br />
 [[LATGACH4]] <br />
 === String ===
 [[LATGACH]] <br />
