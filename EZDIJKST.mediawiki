@@ -1,4 +1,4 @@
-*Problem: VNSPOJ - GRAPH_
+*Problem: VNSPOJ - EZDIJKST
 *Tag: Graph - Dijkstra
 == Content ==
 Determine the shortest path between the specified vertices in the graph given in the input data.<br /><br />
