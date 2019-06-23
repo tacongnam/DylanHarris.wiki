@@ -26,4 +26,5 @@ Ta thấy công thức truy hồi của dãy x(k) là: x(k) = (a * (x(k-1)) + b)
 Từ đó dễ dàng lập ma trận (sẽ có nhiều cách lập khác nhau) để tính toán <br />
 Do x(k) <= 10 ^ 15 nên khi nhân ma trận sẽ xuất hiện tràn số. Chúng ta sử dụng phép nhân Ấn Độ với mod bằng m (Nếu không dùng bạn chỉ được 60 điểm). <br />
 == Code: ==
- [https://github.com/tacongnam/DylanHarris/blob/master/Wiki/ONE4EVER.cpp]
+[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/ONE4EVER.cpp ONE4EVER.cpp] <br />
+'''Chú ý, kể từ ngày 23 tháng 6, chúng tôi sẽ không đăng code tại tab 'Wiki' nữa mà đăng code tại thư mục Wiki của tab 'Code' '''
