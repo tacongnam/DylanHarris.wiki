@@ -22,19 +22,4 @@ Gọi F[i] là số điểm lớn nhất đạt được khi đến ô vị trí
 F[i]=max(F[i],F[i-j]+a[i]) với (i: 2 -> n ; j: 1 -> k) <br />
 Kết quả bài toán là Max(F[i]) với (i: 1 -> n).  <br /><br >
 == Code: ==
- #include <bits/stdc++.h>
- using namespace std;
- int main()
- {
-     int F[10005],a,n,k,res=0;
-     cin>>n>>k;
-     for(int i=1;i<=n;i++)
-     {
-         cin>>a;
-         F[i]=-1e8;
-         for(int j=1;j<=k;j++)
-              if(i-j>=0) F[i]=max(F[i],F[i-j]+a);
-         res=max(res,F[i]);
-     }
-     cout<<res;
- }
+[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/AMSSEQ.cpp AMSSEQ.cpp] <br />
