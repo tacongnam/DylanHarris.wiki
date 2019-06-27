@@ -24,3 +24,5 @@
 [[TOPO2509]] <br />
 === Graph - Dijkstra ===
 [[EZDIJKST]] <br />
+=== Graph - LCA ===
+[[LCA]] <br />
