@@ -37,4 +37,4 @@ Output:
 == Solution ==
 Sử dụng thuật toán giải bài toán LCA thông thường <br />
 == Code ==
-    Xem tại tab Code / Wiki
+[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/LCA.cpp LCA.cpp] <br />
