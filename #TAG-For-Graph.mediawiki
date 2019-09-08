@@ -29,5 +29,6 @@
 === Graph - LCA ===
 [[LCA]] <br />
 [[QTREE]] <br />
+[[QTREE2]] <br />
 === Graph - HLD ===
 [[QTREE]] <br />
