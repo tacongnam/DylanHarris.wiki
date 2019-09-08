@@ -19,6 +19,6 @@ Output:
  4655
 
 == Solution: ==
-Sử dụng thuật toán Digit DP<br /><br >
+Sử dụng thuật toán Digit DP. Bài có giới hạn lớn hơn: [[PR003004]]<br /><br >
 == Code: ==
 [https://github.com/tacongnam/DylanHarris/blob/master/Wiki/CPCRC1C.cpp CPCRC1C.cpp] <br />
