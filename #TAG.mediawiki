@@ -11,6 +11,7 @@ Xem bài [[#Tag For Graph]]
 [[QBSQUARE]] <br />
 === Digit DP ===
 [[CPCRC1C]] <br />
+[[NUMTSN]] <br />
 [[PR003004]] <br />
 === Sort ===
 [[AREA]] <br />
