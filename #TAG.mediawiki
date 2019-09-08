@@ -31,5 +31,11 @@ Xem bài [[#Tag For Data Structure]]
 [[ONE4EVER]] <br />
 === String ===
 Xem bài [[#Tag For Data Structure]]
+=== Hash ===
+[[NHAY]] <br />
+=== Thuật toán Z ===
+[[NHAY]] <br />
+=== KMP ===
+[[NHAY]] <br />
 === Bignum ===
 Xem bài [[#Tag For Data Structure]]
