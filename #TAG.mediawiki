@@ -9,6 +9,9 @@ Xem bài [[#Tag For Graph]]
 [[LIQ]] <br />
 [[LIS]] <br />
 [[QBSQUARE]] <br />
+=== Digit DP ===
+[[CPCRC1C]] <br />
+[[PR003004]] <br />
 === Sort ===
 [[AREA]] <br />
 === Greedy ===
