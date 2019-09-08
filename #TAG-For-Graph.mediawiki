@@ -16,6 +16,7 @@
 [[POSTERS]] <br />
 [[QMAX]] <br />
 [[QMAX2]] <br />
+[[QTREE]] <br />
 [[SCMQUERY]] <br />
 === Graph - BIT ===
 [[KGSS]] <br />
