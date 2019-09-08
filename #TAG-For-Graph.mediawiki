@@ -10,6 +10,7 @@
 [[ITVTREE]] <br />
 [[KGSS]] <br />
 [[KQUERY]] <br />
+[[KQUERYO]] <br />
 [[MULTQ3]] <br />
 [[NKINV]] <br />
 [[NKLINEUP]] <br />
