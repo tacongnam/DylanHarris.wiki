@@ -26,3 +26,6 @@
 [[EZDIJKST]] <br />
 === Graph - LCA ===
 [[LCA]] <br />
+[[QTREE]] <br />
+=== Graph - HLD ===
+[[QTREE]] <br />
