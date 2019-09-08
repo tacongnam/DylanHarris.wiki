@@ -33,9 +33,12 @@ Xem bài [[#Tag For Data Structure]]
 Xem bài [[#Tag For Data Structure]]
 === Hash ===
 [[NHAY]] <br />
+[[QUERYSTR]] <br />
 === Thuật toán Z ===
 [[NHAY]] <br />
+[[QUERYSTR]] <br />
 === KMP ===
 [[NHAY]] <br />
+[[QUERYSTR]] <br />
 === Bignum ===
 Xem bài [[#Tag For Data Structure]]
