@@ -28,4 +28,4 @@ Output:
 == Solution ==
 Bản xử lý Online [[KQUERYO]] <br />
 == Code ==
-[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/KQUERYO.cpp KQUERYO.cpp] <br />
+[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/KQUERY.cpp KQUERY.cpp] <br />
