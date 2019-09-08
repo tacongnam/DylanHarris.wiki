@@ -1,4 +1,4 @@
-*Problem: VNSPOJ - AMSSEQ
+*Problem: SPOJ - PR003004
 *Tag: Digit DP 
 == Content ==
 For a pair of integers a and b, the digit sum of the interval [a,b] is defined as the sum of all digits occurring in all numbers between (and including) a and b. For example, the digit sum of [28, 31] can be calculated as:<br />
