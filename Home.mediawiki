@@ -1,5 +1,4 @@
 Welcome to the DylanHarris wiki! <br />
-''' Chú ý, kể từ ngày 23 tháng 6, chúng tôi sẽ không đăng code tại tab 'Wiki' nữa mà đăng code tại thư mục Wiki của tab 'Code' '''
 = Hướng dẫn sử dụng wiki =
 Trên thanh Page, tại ô Find a Page.., nhập tên bài muốn tra, ví dụ QMAX, rồi nhấn vào tên bài để xem nội dung, solution, code
 = Cách nhập tên bài =
