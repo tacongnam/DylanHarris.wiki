@@ -20,6 +20,7 @@ Xem bài [[#Tag For Graph]]
 === STL - Map ===
 Xem bài [[#Tag For Data Structure]]
 === Binary Search ===
+[[KQUERYO]] <br />
 [[POSTERS]] <br />
 [[LIS]] <br />
 === Data Structure ===
