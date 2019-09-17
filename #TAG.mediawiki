@@ -37,11 +37,3 @@ Xem bài [[#Tag For Data Structure]]
 === KMP ===
 [[NHAY]] <br />
 [[QUERYSTR]] <br />
-=== MO algorithm (chia căn) ===
-[[CF 220B]] <br />
-[[CF 617E]] <br />
-[[CF 375D]] <br />
-[[CF 86D]] <br />
-[[CF 100962F System 248817L]] <br />
-=== Kỹ thuật bao lồi - Convex Hull Trick (CHT) ===
-[[System 248817F]] <br />
