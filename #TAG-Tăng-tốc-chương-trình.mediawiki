@@ -10,3 +10,10 @@ Việc lưu trữ thông tin cần nhớ sao cho có thể lấy lại chúng m�
 [[AD SUP8]] <br />
 [[AD SUP9]] <br />
 [[AD SUP10]] <br />
+
+=== MO algorithm (chia căn) ===
+[[CF 220B]] <br />
+[[CF 617E]] <br />
+[[CF 375D]] <br />
+[[CF 86D]] <br />
+[[CF 100962F System 248817L]] <br />
