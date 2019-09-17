@@ -37,3 +37,7 @@ Xem bài [[#Tag For Data Structure]]
 === KMP ===
 [[NHAY]] <br />
 [[QUERYSTR]] <br />
+=== Kỹ thuật bao lồi - Convex Hull Trick (CHT) ===
+[[System 248817F]] <br />
+=== MO algorithm ===
+Xem tại [[#Tag Tăng tốc chương trình]] <br />
