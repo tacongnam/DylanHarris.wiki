@@ -43,5 +43,4 @@ Output:
 Sử dụng kỹ thuật Bao lồi (Convex Hull Trick)
 
 == Code ==
-Theo Deque [https://github.com/tacongnam/DylanHarris/blob/master/Wiki/CLCSystem-248817F-Deque.cpp CLCSystem-248817F-Deque.cpp] <br />
-Theo con trỏ [https://github.com/tacongnam/DylanHarris/blob/master/Wiki/CLCSystem-248817F-Pointer.cpp CLCSystem-248817F-Pointer.cpp] <br />
+[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/CLCSystem-248817F-Deque.cpp CLCSystem-248817F-Deque.cpp] <br />
