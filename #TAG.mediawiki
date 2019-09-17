@@ -43,3 +43,5 @@ Xem bài [[#Tag For Data Structure]]
 [[CF 375D]] <br />
 [[CF 86D]] <br />
 [[CF 100962F System 248817L]] <br />
+=== Kỹ thuật bao lồi - Convex Hull Trick (CHT) ===
+[[System 248817F]] <br />
