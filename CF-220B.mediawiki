@@ -27,7 +27,7 @@ Output:
 
 
 == Solution ==
-Sử dụng thuật toán Mo (chia căn
+Sử dụng thuật toán Mo (chia căn)
 
 == Code ==
 [https://github.com/tacongnam/DylanHarris/blob/master/Wiki/CF-220B.cpp CF-220B.cpp] <br />
