@@ -1,0 +1,47 @@
+*Problem: CODEFORCES - Gym 100962F - System 248817L
+*Tag: MO - Chia căn
+*Name: Frank Sinatra
+*Introduction:<br />Time limit per test: 6 second<br />Memory limit per test: 256 megabytes<br />Input: standard input<br />Output: standard output<br />
+== Content: ==
+Cho 1 cây T vô hướng có trọng số gồm n nút. Nhiệm vụ của bạn là hãy đưa ra một số tự nhiên nhỏ nhất không tồn tại trên đường đi từ a[i] đến b[i] <br />
+
+==== Dữ liệu ====
+Dòng đầu tiên chứa số nguyên dương n và q (2 ≤ n ≤ 10^5) - số đỉnh và số lượng truy vấn. <br /> <br />
+
+n−1 dòng tiếp theo chứa ba số nguyên u[i],v[i],w[i] (1≤u[i],v[i]≤n, u[i]!=v[i], 0≤w[i]≤10^9) - cạnh nối từ u[i] đến v[i] và có trọng số là w[i]. <br /><br />
+
+q dòng tiếp theo chứa hai số nguyên a[j], b[j] (1≤a[j],b[j]≤n) - diễn tả truy vấn trên đường đi từ a[j] đến b[j].
+
+==== Kết quả ====
+Với mỗi truy vấn, in ra một dòng chứa một số nguyên không âm nhỏ nhất sao cho không có cạnh nào có trọng số y trên đường đi tương ứng.
+
+==== Ví dụ ====
+Input:
+ 7 6
+ 2 1 1
+ 3 1 2
+ 1 4 0
+ 4 5 1
+ 5 6 3
+ 5 7 4
+ 1 3
+ 4 1
+ 2 4
+ 2 5
+ 3 5
+ 3 7
+
+Output:
+ 0
+ 1
+ 2
+ 2
+ 3
+ 3
+
+== Solution ==
+Sử dụng thuật toán Mo (chia căn): Chia căn trên truy vấn, chia căn trên kết quả (chú ý, kết quả chỉ có thể nằm trong khoảng [0, 100001] <br />
+
+== Code ==
+[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/CF-100962F.cpp CF-100962F.cpp] <br />
+[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/CLCSystem-248817L.cpp CLCSystem-248817L.cpp] <br />
