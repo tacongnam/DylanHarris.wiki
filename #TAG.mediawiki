@@ -38,4 +38,4 @@ Xem bài [[#Tag For Data Structure]]
 [[NHAY]] <br />
 [[QUERYSTR]] <br />
 === MO algorithm (chia căn) ===
-[[CF-280B]] <br />
+[[CF 280B]] <br />
