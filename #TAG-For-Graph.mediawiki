@@ -1,5 +1,7 @@
 === Graph - Critical Edge - Node ===
 [[GRAPH_]] <br />
+=== Luồng (Flow) ===
+[[NKFLOW]]
 === Graph - Segment Tree ===
 [[AD - VPBRACKET]] <br />
 [[AREA]] <br />
