@@ -1,0 +1,37 @@
+*Problem: VNSPOJ - MATCH1
+*Tag: Luồng - Maximum flow, Cặp ghép cực đại
+== Content ==
+Cho đồ thị hai phía G = (X U Y, E); Các đỉnh của X ký hiệu là x1, x2, ..., xm, các đỉnh của Y ký hiệu là y1, y2, ..., yn.
+Một bộ ghép trên G là một tập các cạnh thuộc E đôi một không có đỉnh chung.<br /><br />
+
+Yêu cầu: Hãy tìm bộ ghép cực đại (có nhiều cạnh nhất) trên G.<br /><br />
+==== Input: ====
+Dòng 1: Chứa hai số m, n (1 ≤ m, n ≤ 100)<br />
+Các dòng tiếp, mỗi dòng chứa hai số nguyên dương i, j cho biết thông tin về một cạnh (xi, yj) thuộc E.<br /><br />
+==== Output: ====
+Dòng 1: Ghi số cạnh trong bộ ghép cực đại tìm được (K).<br />
+K dòng tiếp theo, mỗi dòng ghi thông tin về một cạnh được chọn vào bộ ghép cực đại: Gồm 2 số u, v thể hiện cho cạnh nối (x[u], y[v]).<br /><br />
+
+==== Example: ====
+Input:
+ 4 5
+ 1 1
+ 1 4
+ 2 1
+ 2 2
+ 2 4
+ 3 2
+ 3 3
+ 4 2
+ 4 3
+Output:
+ 4
+ 1 1
+ 2 4
+ 3 3
+ 4 2
+
+== Solution: ==
+Sử dụng bài toán cặp ghép cực đại <br /><br >
+== Code: ==
+[https://github.com/tacongnam/DylanHarris/blob/master/Wiki/MATCH1.cpp MATCH1.cpp] <br />
