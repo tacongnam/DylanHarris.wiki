@@ -1,7 +1,12 @@
 === Graph - Critical Edge - Node ===
 [[GRAPH_]] <br />
 === Luồng (Flow) ===
-[[NKFLOW]]
+[[NKFLOW]] <br />
+[[MATCH1]] <br />
+[[NKBM]] <br />
+=== Cặp ghép ===
+[[MATCH1]] <br />
+[[NKBM]] <br />
 === Graph - Segment Tree ===
 [[AD - VPBRACKET]] <br />
 [[AREA]] <br />
